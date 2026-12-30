@@ -46,6 +46,15 @@ void main() {
     expect(unlocked.root.starting, isFalse);
   });
 
+  test('app backend parses as the ordinary app UID channel', () {
+    final status = AndroidShellStatus.fromMap({
+      ...shellStatus(backend: 'app', ready: true, uid: 10469),
+    });
+    expect(status.supported, isTrue);
+    expect(status.backend, AndroidShellBackend.app);
+    expect(status.uid, 10469);
+  });
+
   test('absent, malformed or unknown protocols fail closed without fallback', () {
     for (final value in <Map<Object?, Object?>>[
       {},

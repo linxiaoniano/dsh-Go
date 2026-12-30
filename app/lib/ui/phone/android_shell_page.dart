@@ -206,11 +206,13 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
     // Root is offered only while unlocked; a Root selection left behind by a
     // removed plugin shows why it stopped and switches back from here.
     final backends = [
+      AndroidShellBackend.app,
       AndroidShellBackend.shizuku,
       AndroidShellBackend.adb,
       if (rootUnlocked && _status.root.available) AndroidShellBackend.root,
     ];
     final setUp = switch (backend) {
+      AndroidShellBackend.app => true,
       AndroidShellBackend.shizuku => _status.shizuku.granted,
       AndroidShellBackend.adb => _status.adb.paired,
       AndroidShellBackend.root => rootUnlocked && _status.root.available,
@@ -296,6 +298,7 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
                   key: ValueKey('android-shell-backend-${option.name}'),
                   leading: Icon(backend == option ? AppIcons.radioOn : AppIcons.radioOff),
                   title: switch (option) {
+                    AndroidShellBackend.app => 'App UID',
                     AndroidShellBackend.shizuku => 'Shizuku',
                     AndroidShellBackend.adb => l10n.androidShellAdb,
                     AndroidShellBackend.root => l10n.androidShellRootBackend,
@@ -321,11 +324,13 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
             children: [
               ListPageRow(
                 key: ValueKey(switch (backend) {
+                  AndroidShellBackend.app => 'android-shell-connect-app',
                   AndroidShellBackend.shizuku => 'android-shell-connect-shizuku',
                   AndroidShellBackend.adb => 'android-shell-connect',
                   AndroidShellBackend.root => 'android-shell-connect-root',
                 }),
                 title: switch (backend) {
+                  AndroidShellBackend.app => l10n.androidShellConnectChannel,
                   AndroidShellBackend.shizuku => l10n.androidShellConnectChannel,
                   AndroidShellBackend.adb => l10n.androidShellConnect,
                   AndroidShellBackend.root => l10n.androidShellConnectRoot,
@@ -359,13 +364,15 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
           children: [
             PhoneNote(text: l10n.androidShellSubtitle),
             PhoneNote(text: l10n.androidShellEnableHint),
-            PhoneNote(
-              text: switch (backend) {
-                AndroidShellBackend.shizuku => l10n.androidShellShizukuHint,
-                AndroidShellBackend.adb => l10n.androidShellAdbHint,
-                AndroidShellBackend.root => l10n.androidShellRootHint,
-              },
-            ),
+            if (backend != AndroidShellBackend.app)
+              PhoneNote(
+                text: switch (backend) {
+                  AndroidShellBackend.app => l10n.androidShellEnableHint,
+                  AndroidShellBackend.shizuku => l10n.androidShellShizukuHint,
+                  AndroidShellBackend.adb => l10n.androidShellAdbHint,
+                  AndroidShellBackend.root => l10n.androidShellRootHint,
+                },
+              ),
             ListPageCard(
               margin: _margin,
               children: [
@@ -384,6 +391,7 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
                   ),
                 if (_errorCode case final code?) ListPageRow(title: l10n.androidShellErrorCode(code), titleMaxLines: 3),
                 ...switch (backend) {
+                  AndroidShellBackend.app => const <Widget>[],
                   AndroidShellBackend.shizuku => [
                     _fact(l10n.androidShellInstalled, _status.shizuku.installed),
                     _fact(l10n.androidShellRunning, _status.shizuku.running),
@@ -402,7 +410,7 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
                 },
               ],
             ),
-            if (backend != AndroidShellBackend.root)
+            if (backend == AndroidShellBackend.shizuku || backend == AndroidShellBackend.adb)
               PhoneNote(text: shizuku ? l10n.androidShellAuthorizeHint : l10n.androidShellPairingGuide),
             PhoneNote(text: l10n.androidShellStopHint),
           ],

@@ -13,9 +13,11 @@ import java.io.FileOutputStream
 import java.util.UUID
 import kotlin.system.exitProcess
 
-internal class ShellHost(classpath: String) {
+internal class ShellHost(private val core: ShellJobCore) {
+    constructor(classpath: String) : this(
+        ShellJobCore { command, timeout -> AndroidShellProcess(command, timeout, classpath) },
+    )
     private val instance = UUID.randomUUID().toString()
-    private val core = ShellJobCore { command, timeout -> AndroidShellProcess(command, timeout, classpath) }
     fun handle(request: Bundle): Bundle {
         if (request.getString("revision") != ShellProtocol.REVISION) return shellBundle(ShellProtocol.failure("protocolMismatch"))
         val op = request.getString("op")

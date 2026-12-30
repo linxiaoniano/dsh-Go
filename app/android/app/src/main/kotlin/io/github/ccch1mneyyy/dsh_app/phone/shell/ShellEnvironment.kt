@@ -14,6 +14,13 @@ internal fun shellEnvironment(inherited: Map<String, String> = System.getenv()):
     }
 }
 
+/** A normal app-UID shell cannot write the shell-only /data/local/tmp, so keep its HOME in app storage. */
+internal fun localShellEnvironment(home: String, inherited: Map<String, String> = System.getenv()): Map<String, String> =
+    shellEnvironment(inherited).toMutableMap().apply {
+        put("HOME", home)
+        put("TMPDIR", home)
+    }
+
 /** app_process needs the platform boot paths to avoid trying to rebuild protected dalvik caches. */
 internal fun shellHelperEnvironment(
     classpath: String,

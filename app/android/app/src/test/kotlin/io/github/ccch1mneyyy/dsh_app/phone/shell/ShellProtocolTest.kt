@@ -46,6 +46,10 @@ class ShellProtocolTest {
         assertTrue(ShellProtocol.validUid("root", 0))
         assertFalse(ShellProtocol.validUid("root", 2000))
         assertFalse(ShellProtocol.validUid("root", 10_000))
+        assertTrue(ShellProtocol.validUid("app", 10_000))
+        assertTrue(ShellProtocol.validUid("app", 10_469))
+        assertFalse(ShellProtocol.validUid("app", 0))
+        assertFalse(ShellProtocol.validUid("app", 2000))
         assertFalse(ShellProtocol.validUid("unknown", 0))
     }
 

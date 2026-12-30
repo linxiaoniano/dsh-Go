@@ -28,6 +28,7 @@ object ShellProtocol {
         "adb" -> uid == 2000
         "shizuku" -> uid == 2000 || uid == 0
         "root" -> uid == 0
+        "app" -> uid >= 10_000
         else -> false
     }
 

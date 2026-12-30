@@ -8,6 +8,8 @@ String? _code(Object? value) =>
 int? _nonNegativeInt(Object? value) => value is int && value >= 0 ? value : null;
 
 enum AndroidShellBackend {
+  /// The app's own UID; no Shizuku, ADB or root involved.
+  app,
   shizuku,
   adb,
 
@@ -15,6 +17,7 @@ enum AndroidShellBackend {
   root;
 
   static AndroidShellBackend? parse(Object? value) => switch (value) {
+    'app' => app,
     'shizuku' => shizuku,
     'adb' => adb,
     'root' => root,

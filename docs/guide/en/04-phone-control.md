@@ -54,6 +54,7 @@ After a system force-stop, reopen DSH Go before it can recover. Repeated failure
 <!-- nav: commonSettings,hubSettingsPhoneControl,androidShellTitle -->
 `Settings › Phone control › Android Shell`. Off by default: enable Phone control, then separately accept the Shell risk notice. Commands run in Android `sh` on this phone, not Ubuntu bash. Accessibility, the background display, and Android 14 are not required.
 
+- App UID: starts `/system/bin/sh` directly with DSH Go's own ordinary app UID. It needs no Shizuku, ADB or root and remains limited by the app sandbox, SELinux and ordinary permissions.
 - Shizuku: install and start Shizuku yourself, explicitly request authorization here, then connect. The actual service identity may be shell (UID 2000) or root (UID 0); check the status and each command confirmation.
 - **Self-ADB**: enable Wireless debugging in Android Developer options, open its pairing-code dialog, and enter the six-digit code and pairing port here (or use discovery). Connect after pairing. The connection port differs from the pairing port; leave it blank to discover a local endpoint. Pairing codes are not saved or logged. This feature does not contact other devices.
 

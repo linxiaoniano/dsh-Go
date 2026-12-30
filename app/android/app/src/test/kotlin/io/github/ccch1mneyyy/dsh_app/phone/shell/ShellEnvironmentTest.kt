@@ -59,4 +59,14 @@ class ShellEnvironmentTest {
         assertFalse(result.containsKey("DEX2OATBOOTCLASSPATH"))
         assertEquals("/trusted.jar", result["CLASSPATH"])
     }
+
+    @Test fun localShellUsesWritableAppHomeWithoutHelperClasspath() {
+        val result = localShellEnvironment("/data/user/0/example/files", inherited)
+        assertEquals("/data/user/0/example/files", result["HOME"])
+        assertEquals("/data/user/0/example/files", result["TMPDIR"])
+        assertEquals("/system/bin:/system/xbin:/vendor/bin", result["PATH"])
+        assertFalse(result.containsKey("CLASSPATH"))
+        assertFalse(result.containsKey("BOOTCLASSPATH"))
+        assertFalse(result.containsKey("LD_PRELOAD"))
+    }
 }
